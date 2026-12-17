@@ -1,8 +1,10 @@
 # 週報：2026-W51
 
 ## 1. 工單統計
-{'resolved': 3, 'open': 1, 'pending': 1}
+- resolved: 3 張
+- open: 2 張
+- pending: 1 張
 
 ## 2. 雲端 CPU 使用率
 - 最高峰值 (Max): 88.2%
-- 平均使用率 (Avg): 63.9%
+- 平均使用率 (Avg): 64.2%

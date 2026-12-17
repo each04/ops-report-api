@@ -51,12 +51,20 @@ def export_report():
     # 先把 report_store 裡的資料排版成 Markdown 文字
     week = report_store.get("week_name", "未提供")
     tickets = report_store.get("tickets", {})
+    # 把字典轉成漂亮的 Markdown 條列
+    ticket_lines = []
+    for status, count in tickets.items():
+        ticket_lines.append(f"- {status}: {count} 張")
+
+    # 如果有資料就用換行接起來，沒有資料就顯示「- 無資料」
+    tickets_text = "\n".join(ticket_lines) if ticket_lines else "- 無資料"
+
     metrics = report_store.get("metrics", {})
 
     content = f"""# 週報：{week}
 
 ## 1. 工單統計
-{tickets}
+{tickets_text}
 
 ## 2. 雲端 CPU 使用率
 - 最高峰值 (Max): {metrics.get("max_cpu", "無資料")}%
