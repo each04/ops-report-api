@@ -40,8 +40,30 @@ def receive_metrics(data: MetricData):
     max_cpu = max(data.cpu_usages)
     avg_cpu = round(sum(data.cpu_usages) / len(data.cpu_usages), 1)
     report_store["metrics"] = {"max_cpu": max_cpu, "avg_cpu": avg_cpu}
+    return {
+        "received_week": data.week_name,
+        "max_cpu": max_cpu,
+        "avg_cpu": avg_cpu
+    }
 
 @app.get("/export-report")
 def export_report():
+    # 先把 report_store 裡的資料排版成 Markdown 文字
+    week = report_store.get("week_name", "未提供")
+    tickets = report_store.get("tickets", {})
+    metrics = report_store.get("metrics", {})
+
+    content = f"""# 週報：{week}
+
+## 1. 工單統計
+{tickets}
+
+## 2. 雲端 CPU 使用率
+- 最高峰值 (Max): {metrics.get("max_cpu", "無資料")}%
+- 平均使用率 (Avg): {metrics.get("avg_cpu", "無資料")}%
+"""
+
     with open("weekly_report.md", "w", encoding="utf-8") as f:
+        f.write(content)
+
         return {"message": "報告已生成", "data": report_store}
